@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary-bg: #120D06;
+  --color-secondary-bg: #211D03;
+  --color-primary-text: #F4F4F2;
+  --color-muted-text: #817C61;
+  --color-primary-accent: #EBED7C;
+  --color-secondary-accent: #CFD065;
+  --color-dark-olive: #353112;
+  --color-olive: #505715;
+  --color-light-olive: #787E3B;
+  --color-deep-olive: #333C02;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #120D06;
+  color: #F4F4F2;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(235, 237, 124, 0.2);
+  color: #F4F4F2;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120D06;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353112;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #505715;
+}
+
+.glass {
+  background: rgba(33, 29, 3, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(235, 237, 124, 0.06);
+}
+
+.glass-light {
+  background: rgba(33, 29, 3, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(235, 237, 124, 0.08);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 60px rgba(235, 237, 124, 0.08),
+              0 0 120px rgba(235, 237, 124, 0.04);
+}
+
+.glow-olive {
+  box-shadow: 0 0 60px rgba(80, 87, 21, 0.15),
+              0 0 120px rgba(80, 87, 21, 0.08);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #EBED7C 0%, #CFD065 50%, #787E3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
